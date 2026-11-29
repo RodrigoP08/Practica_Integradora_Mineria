@@ -15,6 +15,13 @@ Se implementó un modelo de clasificación mediante Árbol de Decisión para pre
 - Se comparó su rendimiento con un modelo base.
 - Se analizó la importancia de las variables y se visualizó un árbol de decisión simplificado.
 
+**Archivos del algoritmo:**
+
+- `notebooks/03_arbol_decision.ipynb`: contiene el proceso de desarrollo, experimentación, evaluación y visualización del modelo.
+- `src/arbol_decision.py`: contiene el código limpio para entrenar, guardar, cargar y generar predicciones con el Árbol de Decisión.
+- `models/arbol_decision.joblib`: contiene el modelo entrenado para su utilización posterior.
+
+
 **Mejores parámetros:**
 - Profundidad máxima: 9
 - Mínimo de muestras por hoja: 200
