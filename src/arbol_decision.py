@@ -14,6 +14,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
+import yaml
 from sklearn.tree import DecisionTreeClassifier
 
 
@@ -24,17 +25,29 @@ from sklearn.tree import DecisionTreeClassifier
 # Obtenemos la carpeta principal del proyecto.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-# Definimos las rutas de los datos y del modelo.
+# Definimos las rutas de los datos, del modelo y de los parámetros.
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 MODEL_DIR = PROJECT_ROOT / "models"
 MODEL_PATH = MODEL_DIR / "arbol_decision.joblib"
+PARAMS_PATH = PROJECT_ROOT / "params.yaml"
+
+
+# Cargamos la semilla desde params.yaml.
+if PARAMS_PATH.exists():
+    with open(PARAMS_PATH, "r", encoding="utf-8") as archivo:
+        params = yaml.safe_load(archivo) or {}
+
+    SEED = params.get("semilla", 42)
+else:
+    SEED = 42
+
 
 # Mejores parámetros obtenidos mediante GridSearchCV.
 PARAMETROS_MODELO = {
     "max_depth": 9,
     "min_samples_leaf": 200,
     "class_weight": "balanced",
-    "random_state": 42
+    "random_state": SEED
 }
 
 
