@@ -1,0 +1,72 @@
+stages:
+  limpieza:
+    cmd: python src/limpieza.py
+    deps:
+      - src/limpieza.py
+      - data/raw/diabetes_012_health_indicators_BRFSS2015.csv
+    params: [semilla, test_size]
+    outs:
+      - data/processed/diabetes_clean.csv
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - data/processed/X_kmeans.csv
+      - data/processed/scaler_kmeans.joblib
+
+  arbol_decision:
+    cmd: python src/arbol_decision.py
+    deps:
+      - src/arbol_decision.py
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+    params: [semilla]
+    outs:
+      - models/arbol_decision.joblib
+
+  regresion_logistica:
+    cmd: python src/regresion_logistica.py
+    deps:
+      - src/regresion_logistica.py
+      - data/processed/diabetes_clean.csv
+    params: [semilla, test_size]
+    outs:
+      - models/regresion_logistica_lasso.joblib
+    metrics:
+      - reports/metrics/regresion_logistica_lasso.json:
+          cache: false
+
+  knn:
+    cmd: python src/knn.py
+    deps:
+      - src/knn.py
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+    params: [semilla]
+    outs:
+      - models/knn.joblib
+      - reports/figures/04_knn
+    metrics:
+      - reports/metrics/knn.json:
+          cache: false
+      - reports/metrics/knn_experiments.csv:
+          cache: false
+
+  kmeans:
+    cmd: python src/kmeans.py
+    deps:
+      - src/kmeans.py
+      - data/processed/diabetes_clean.csv
+      - data/processed/X_kmeans.csv
+      - data/processed/scaler_kmeans.joblib
+    params: [semilla]
+    outs:
+      - models/kmeans.joblib
+      - data/processed/clusters_kmeans.csv
+    metrics:
+      - reports/metrics/kmeans.json:
+          cache: false

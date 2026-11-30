@@ -1,0 +1,180 @@
+schema: '2.0'
+stages:
+  limpieza:
+    cmd: python src/limpieza.py
+    deps:
+    - path: data/raw/diabetes_012_health_indicators_BRFSS2015.csv
+      hash: md5
+      md5: 2d81284189ec7da4c42dc90ce8e78770
+      size: 22991832
+    - path: src/limpieza.py
+      hash: md5
+      md5: e12ccc8e6d21f265d712a43dda70ecec
+      size: 3673
+    params:
+      params.yaml:
+        semilla: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/X_kmeans.csv
+      hash: md5
+      md5: b8060b6bab9dfc187cad9e77c7386d5e
+      size: 42542861
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 3df72c32ffac3d2fb3d6e8edb05fed65
+      size: 2264691
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 70fdb4a7d882622506ae249ec3fe32d7
+      size: 9058046
+    - path: data/processed/diabetes_clean.csv
+      hash: md5
+      md5: 114fd26537eaaab6ae1538924eb74f94
+      size: 11829912
+    - path: data/processed/scaler_kmeans.joblib
+      hash: md5
+      md5: 7ba0a79d7a1115dd524cfe3382d11c2e
+      size: 1055
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 20c4c008cc43780791b59819d999261e
+      size: 152234
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 97a469d53283765a2c86e539af0baf2d
+      size: 608834
+  arbol_decision:
+    cmd: python src/arbol_decision.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 3df72c32ffac3d2fb3d6e8edb05fed65
+      size: 2264691
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 70fdb4a7d882622506ae249ec3fe32d7
+      size: 9058046
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 20c4c008cc43780791b59819d999261e
+      size: 152234
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 97a469d53283765a2c86e539af0baf2d
+      size: 608834
+    - path: src/arbol_decision.py
+      hash: md5
+      md5: cac649be222f2a2d875bfc5f8badfe68
+      size: 6628
+    params:
+      params.yaml:
+        semilla: 42
+    outs:
+    - path: models/arbol_decision.joblib
+      hash: md5
+      md5: b2b815bc7aa98d7f4bc5eba650a05139
+      size: 56105
+  regresion_logistica:
+    cmd: python src/regresion_logistica.py
+    deps:
+    - path: data/processed/diabetes_clean.csv
+      hash: md5
+      md5: 114fd26537eaaab6ae1538924eb74f94
+      size: 11829912
+    - path: src/regresion_logistica.py
+      hash: md5
+      md5: 1d46fcd398145697a49d2afb4d9703aa
+      size: 4355
+    params:
+      params.yaml:
+        semilla: 42
+        test_size: 0.2
+    outs:
+    - path: models/regresion_logistica_lasso.joblib
+      hash: md5
+      md5: fddea6fdc2962bb07619c8e007f009ad
+      size: 2677
+    - path: reports/metrics/regresion_logistica_lasso.json
+      hash: md5
+      md5: 6de6d87f1fb6af91c2755a4b90f35c85
+      size: 822
+  knn:
+    cmd: python src/knn.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 3df72c32ffac3d2fb3d6e8edb05fed65
+      size: 2264691
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 70fdb4a7d882622506ae249ec3fe32d7
+      size: 9058046
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 20c4c008cc43780791b59819d999261e
+      size: 152234
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 97a469d53283765a2c86e539af0baf2d
+      size: 608834
+    - path: src/knn.py
+      hash: md5
+      md5: 5dbab1572a49c71849466f467ee8bc70
+      size: 8102
+    params:
+      params.yaml:
+        semilla: 42
+    outs:
+    - path: models/knn.joblib
+      hash: md5
+      md5: 6d9c87bc1154124c61c6576688f79c7a
+      size: 1861832
+    - path: reports/figures/04_knn
+      hash: md5
+      md5: bd7da170ca27b078b7b0ee4659ff7ece.dir
+      size: 166059
+      nfiles: 5
+    - path: reports/metrics/knn.json
+      hash: md5
+      md5: f6cb8134e334829cdb94625e4d75a776
+      size: 1023
+    - path: reports/metrics/knn_experiments.csv
+      hash: md5
+      md5: 4c4490bb17fbfadcea4f5725b1f781e4
+      size: 334
+  kmeans:
+    cmd: python src/kmeans.py
+    deps:
+    - path: data/processed/X_kmeans.csv
+      hash: md5
+      md5: b8060b6bab9dfc187cad9e77c7386d5e
+      size: 42542861
+    - path: data/processed/diabetes_clean.csv
+      hash: md5
+      md5: 114fd26537eaaab6ae1538924eb74f94
+      size: 11829912
+    - path: data/processed/scaler_kmeans.joblib
+      hash: md5
+      md5: 7ba0a79d7a1115dd524cfe3382d11c2e
+      size: 1055
+    - path: src/kmeans.py
+      hash: md5
+      md5: e0ae391a347d8277abea8f0e440110de
+      size: 9025
+    params:
+      params.yaml:
+        semilla: 42
+    outs:
+    - path: data/processed/clusters_kmeans.csv
+      hash: md5
+      md5: 313b8b04f55db53840ff303d09b81810
+      size: 761049
+    - path: models/kmeans.joblib
+      hash: md5
+      md5: c79f84bdcf0228b3985f22355a7f1ee3
+      size: 1017920
+    - path: reports/metrics/kmeans.json
+      hash: md5
+      md5: 9c1011cef6d08d27ac9f70528f817312
+      size: 861

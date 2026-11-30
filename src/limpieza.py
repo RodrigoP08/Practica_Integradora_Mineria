@@ -71,6 +71,12 @@ def main():
         assert not datos.isna().any().any()
         datos.to_csv(PROCESSED / f'{nombre}.csv', index=False)
         print(nombre, datos.shape)
+    X_kmeans = X.copy()
+    scaler_kmeans = StandardScaler().fit(X[COLS_ESCALAR])
+    X_kmeans[COLS_ESCALAR] = scaler_kmeans.transform(X[COLS_ESCALAR])
+    X_kmeans.to_csv(PROCESSED / 'X_kmeans.csv', index=False)
+    joblib.dump(scaler_kmeans, PROCESSED / 'scaler_kmeans.joblib')
+    print('X_kmeans', X_kmeans.shape)
 
 
 if __name__ == '__main__':

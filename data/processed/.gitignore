@@ -1,0 +1,8 @@
+/diabetes_clean.csv
+/X_train.csv
+/X_test.csv
+/y_train.csv
+/y_test.csv
+/X_kmeans.csv
+/scaler_kmeans.joblib
+/clusters_kmeans.csv
