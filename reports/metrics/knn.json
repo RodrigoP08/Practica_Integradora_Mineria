@@ -2,6 +2,7 @@
     "algorithm": "K-Nearest Neighbors",
     "seed": 42,
     "parameters": {
+        "sample_size": 10000,
         "n_neighbors": 31,
         "sampling": "balanced",
         "metric": "euclidean",
