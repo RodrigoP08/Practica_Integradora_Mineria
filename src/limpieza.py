@@ -62,42 +62,15 @@ def main():
     X_train, X_test = X.iloc[train_idx].copy(), X.iloc[test_idx].copy()
     y_train, y_test = y.iloc[train_idx].copy(), y.iloc[test_idx].copy()
 
-    # Escalamiento supervisado: ajustar exclusivamente con entrenamiento.
-    scaler = StandardScaler()
-    X_train_scaled = X_train.astype(float)
-    X_test_scaled = X_test.astype(float)
-    X_train_scaled[COLS_ESCALAR] = scaler.fit_transform(X_train[COLS_ESCALAR])
-    X_test_scaled[COLS_ESCALAR] = scaler.transform(X_test[COLS_ESCALAR])
-
-    # K-Means exploratorio: conjunto completo sin etiquetas.
-    scaler_kmeans = StandardScaler()
-    X_kmeans = X.astype(float)
-    X_kmeans[COLS_ESCALAR] = scaler_kmeans.fit_transform(X[COLS_ESCALAR])
-
-    # Variante balanceada de tres clases, tal como se generó en el notebook.
-    entrenamiento = X_train_scaled.copy()
-    entrenamiento[TARGET] = y_train
-    n_min = y_train.value_counts().min()
-    balanceado = pd.concat([
-        grupo.sample(n=n_min, random_state=seed)
-        for _, grupo in entrenamiento.groupby(TARGET)
-    ]).sample(frac=1, random_state=seed)
-    X_train_bal = balanceado.drop(columns=[TARGET])
-    y_train_bal = balanceado[TARGET]
-
     PROCESSED.mkdir(parents=True, exist_ok=True)
     archivos = {
         'diabetes_clean': df_clean, 'X_train': X_train, 'X_test': X_test,
-        'y_train': y_train, 'y_test': y_test,
-        'X_train_scaled': X_train_scaled, 'X_test_scaled': X_test_scaled,
-        'X_train_bal': X_train_bal, 'y_train_bal': y_train_bal, 'X_kmeans': X_kmeans
+        'y_train': y_train, 'y_test': y_test
     }
     for nombre, datos in archivos.items():
         assert not datos.isna().any().any()
         datos.to_csv(PROCESSED / f'{nombre}.csv', index=False)
         print(nombre, datos.shape)
-    joblib.dump(scaler, PROCESSED / 'scaler.joblib')
-    joblib.dump(scaler_kmeans, PROCESSED / 'scaler_kmeans.joblib')
 
 
 if __name__ == '__main__':
