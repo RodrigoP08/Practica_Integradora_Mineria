@@ -1,0 +1,45 @@
+{
+  "k": 4,
+  "n_variables": 18,
+  "variables_usadas": [
+    "HighBP",
+    "HighChol",
+    "BMI",
+    "Smoker",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "variables_excluidas": [
+    "CholCheck",
+    "Stroke",
+    "AnyHealthcare"
+  ],
+  "inercia": 1521743.9,
+  "silueta_muestra": 0.1735,
+  "tamano_clusters": {
+    "0": 132193,
+    "1": 80676,
+    "2": 18849,
+    "3": 21962
+  },
+  "prevalencia_prediabetes_diabetes_pct": {
+    "0": 7.3,
+    "1": 22.7,
+    "2": 25.7,
+    "3": 33.0
+  },
+  "prevalencia_global_pct": 15.8,
+  "normalizacion": "Z-score en 7 variables no binarias (scaler_kmeans); binarias sin cambios"
+}
