@@ -87,3 +87,46 @@ La Regresión Logística obtuvo un ROC-AUC de 0.8182 y logró identificar el 76.
 Los modelos sin regularización, Ridge y Lasso obtuvieron prácticamente el mismo resultado: con la cantidad de registros y 21 variables no hay sobreajuste que corregir y Lasso no descartó ninguna variable. Se usó Lasso como modelo final porque iguala el desempeño de los otros dos.
 
 Las variables con mayor importancia fueron el estado general de salud, el IMC, la edad, la presión arterial alta y el colesterol alto.
+
+
+## Aprendizaje no Supervisado - Cynthia
+
+**Archivos del algoritmo:**
+
+Se implementó K-Means para descubrir perfiles de salud sin usar la variable objetivo. Agrupa personas con características similares y complementa los modelos supervisados mostrando qué perfiles concentran mayor riesgo.
+
+**Implementación:**
+Se utilizaron 18 variables, con Z-score en las variables no binarias. Se eligió k = 4 mediante el método del codo, la silueta y la interpretabilidad. El modelo final usó n_init=10 y se comprobó su estabilidad con diferentes semillas.
+
+**Archivos del algoritmo:**
+
+- `notebooks/02_kmeans.ipynb`: experimentación, codo, silueta, estabilidad, perfilado, validación externa y consideraciones éticas.
+- `src/kmeans.py`: código limpio para entrenar, guardar y asignar un cluster a personas nuevas (`asignar_cluster`).
+- `models/kmeans.joblib`: modelo entrenado (junto con escalador, variables, nombres de perfiles y prevalencia por cluster).
+- `data/processed/clusters_kmeans.csv`: cluster asignado a cada registro.
+- `reports/metrics/kmeans.json`: métricas del modelo final.
+- `reports/figures/02_kmeans/`: gráficas (codo, silueta, diabetes por cluster).
+
+**Parámetros (`params.yaml`, bloque `kmeans`):**
+- k = 4, n_init = 10, umbral de variables casi constantes = 0.95, muestra para silueta = 15,000
+
+**Resultados:**
+
+| Métrica | Resultado |
+|---|---:|
+| Silueta promedio (k = 4) | 0.173 |
+| Silueta promedio (k = 2) | 0.258 |
+| Inercia (WCSS, k = 4) | 1,521,744 |
+
+| Cluster | Perfil | Tamaño | Prediabetes o diabetes |
+|---|---|---:|---:|
+| 0 | Saludables y activos | 52.1 % | 7.3 % |
+| 1 | Mayores con factores de riesgo | 31.8 % | 22.7 % |
+| 2 | Malestar mental | 7.4 % | 25.7 % |
+| 3 | Limitación física y cardiovascular | 8.7 % | 33.0 % |
+
+Prevalencia global de prediabetes o diabetes: 15.8 %.
+
+
+**Conclusión:**
+Se identificaron cuatro perfiles de salud interpretables. La proporción de prediabetes/diabetes aumentó de 7.3 % a 33.0 % entre los grupos, mostrando relación con el riesgo. Sin embargo, la separación fue moderada, por lo que los clusters no predicen diabetes, sino que complementan los modelos supervisados.
