@@ -1,0 +1,70 @@
+stages:
+  limpieza:
+    cmd: python .\src\limpieza.py
+    jupyter nbconvert --to notebook --execute notebooks/01_limpieza.ipynb --output-dir reports/executed
+    deps:
+      - .\src\limpieza.py
+      - data/raw/diabetes_012_health_indicators_BRFSS2015.csv
+    params:
+      - semilla
+    outs:
+      - data/processed/diabetes_clean.csv
+
+
+  arbol_decision:
+    cmd: python .\src\arbol_decison.py
+    deps:
+      - data/processed/diabetes_clean.csv
+      - .\src\arbol_decison.py
+    params:
+      - semilla
+    outs:
+      - reports/figures/03_arbol_decision
+      - reports/executed/03_arbol_decision.ipynb
+    metrics:
+      - metrics/arbol_decision.json:
+          cache: false
+
+  regresion_logistica:
+    cmd: python .\src\regresion_logistica.py
+    deps:
+      - .\src\regresion_logistica.py 
+      - data/processed/diabetes_clean.csv
+    params:
+      - semilla
+      - test_size
+    outs:
+      - reports/figures/04_regresion_logistica
+      - reports/executed/04_regresion_logistica.ipynb
+    metrics:
+      - metrics/regresion_logistica.json:
+          cache: false
+
+ knn:
+    cmd: python .\src\knn.py
+    deps:
+      - .\src\knn.py  
+      - data/processed/diabetes_clean.csv
+    params:
+      - semilla
+      - test_size
+    outs:
+      - reports/figures/04_regresion_logistica
+      - reports/executed/04_regresion_logistica.ipynb
+    metrics:
+      - metrics/regresion_logistica.json:
+          cache: false
+
+  kmeans:
+    cmd: python .\src\kmeans.py
+    deps:
+      - .\src\kmeans.py
+      - data/processed/diabetes_clean.csv
+    params:
+      - semilla
+    outs:
+      - reports/figures/05_kmeans
+      - reports/executed/05_kmeans.ipynb
+    metrics:
+      - metrics/kmeans.json:
+          cache: false
