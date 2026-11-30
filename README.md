@@ -130,3 +130,49 @@ Prevalencia global de prediabetes o diabetes: 15.8 %.
 
 **Conclusión:**
 Se identificaron cuatro perfiles de salud interpretables. La proporción de prediabetes/diabetes aumentó de 7.3 % a 33.0 % entre los grupos, mostrando relación con el riesgo. Sin embargo, la separación fue moderada, por lo que los clusters no predicen diabetes, sino que complementan los modelos supervisados.
+
+
+## K-Nearest Neighbors (KNN) – Alia
+
+Se implementó un modelo de clasificación mediante K-Nearest Neighbors para identificar patrones asociados con la presencia de prediabetes o diabetes.
+
+**Implementación:**
+- Se transformó la variable objetivo original de tres clases a una clasificación binaria.
+- Se seleccionaron las diez variables con mayor información mutua según el EDA.
+- Se utilizó StandardScaler dentro de un Pipeline para estandarizar las variables numéricas y ordinales.
+- Se compararon estrategias de entrenamiento balanceado y sin balancear.
+- Se evaluaron tres valores de K (5, 15 y 31) mediante una partición de validación estratificada por grupos.
+- Se comparó el rendimiento del modelo final con un modelo base.
+- Se almacenó el Pipeline completo para su posterior integración en el dashboard.
+
+**Archivos del algoritmo:**
+
+- `notebooks/04_knn.ipynb`: desarrollo, experimentación, justificación y evaluación del modelo.
+- `src/knn.py`: código limpio para entrenar, evaluar, guardar, cargar y generar predicciones.
+- `models/knn.joblib`: Pipeline entrenado.
+- `reports/metrics/knn.json`: métricas y configuración del modelo final.
+- `reports/metrics/knn_experiments.csv`: resultados de la experimentación.
+- `reports/figures/04_knn/`: visualizaciones del algoritmo.
+
+**Mejores parámetros:**
+
+- Número de vecinos: 31
+- Distancia: euclidiana
+- Votación: uniforme
+- Muestreo: balanceado
+- Registros de entrenamiento: 10,000
+
+**Resultados de evaluación:**
+
+| Métrica | Valor |
+| --- | --- |
+| Accuracy | 0.7046 |
+| Balanced accuracy | 0.7329 |
+| Precision | 0.3195 |
+| Recall | 0.7741 |
+| F1-score | 0.4524 |
+| ROC-AUC | 0.8053 |
+
+**Conclusión:**
+
+KNN obtuvo un ROC-AUC de 0.8053 e identificó el 77.41 % de los casos positivos. El balanceo de clases permitió mejorar el rendimiento respecto a las configuraciones sin balancear. Sin embargo, la baja precisión y la cantidad de falsos positivos limitan su aplicación. En concordancia con los principios bioéticos del proyecto, el modelo tiene fines académicos y exploratorios, no de diagnóstico médico.

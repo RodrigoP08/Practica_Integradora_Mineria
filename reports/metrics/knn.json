@@ -1,0 +1,44 @@
+{
+    "algorithm": "K-Nearest Neighbors",
+    "seed": 42,
+    "parameters": {
+        "sample_size": 10000,
+        "n_neighbors": 31,
+        "sampling": "balanced",
+        "metric": "euclidean",
+        "weights": "uniform"
+    },
+    "features": [
+        "GenHlth",
+        "HighBP",
+        "BMI",
+        "Age",
+        "HighChol",
+        "DiffWalk",
+        "PhysHlth",
+        "Income",
+        "HeartDiseaseorAttack",
+        "Education"
+    ],
+    "training_samples": 10000,
+    "test_samples": 50740,
+    "validation_balanced_accuracy": 0.7353188981297683,
+    "metrics": {
+        "accuracy": 0.7046314544737879,
+        "balanced_accuracy": 0.7328831515233567,
+        "precision": 0.31954984254813895,
+        "recall": 0.7741370685342671,
+        "f1": 0.4523696422698871,
+        "roc_auc": 0.805256445425127
+    },
+    "confusion_matrix": [
+        [
+            29563,
+            13181
+        ],
+        [
+            1806,
+            6190
+        ]
+    ]
+}
