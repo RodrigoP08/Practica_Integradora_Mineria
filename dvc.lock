@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/diabetes_012_health_indicators_BRFSS2015.csv
       hash: md5
-      md5: 2d81284189ec7da4c42dc90ce8e78770
-      size: 22991832
+      md5: 0c84b09d240b72e8180bceff3965d1bd
+      size: 22738151
     - path: src/limpieza.py
       hash: md5
       md5: e12ccc8e6d21f265d712a43dda70ecec
@@ -34,7 +34,7 @@ stages:
       size: 11829912
     - path: data/processed/scaler_kmeans.joblib
       hash: md5
-      md5: 7ba0a79d7a1115dd524cfe3382d11c2e
+      md5: a2b4ac136ad2726d18b683ece8bb756d
       size: 1055
     - path: data/processed/y_test.csv
       hash: md5
@@ -73,7 +73,7 @@ stages:
     outs:
     - path: models/arbol_decision.joblib
       hash: md5
-      md5: b2b815bc7aa98d7f4bc5eba650a05139
+      md5: f171a481208649a0150030a6313d81b5
       size: 56105
   regresion_logistica:
     cmd: python src/regresion_logistica.py
@@ -93,7 +93,7 @@ stages:
     outs:
     - path: models/regresion_logistica_lasso.joblib
       hash: md5
-      md5: fddea6fdc2962bb07619c8e007f009ad
+      md5: c3e4c167cf7220a1d69f8e7ca1d8f1da
       size: 2677
     - path: reports/metrics/regresion_logistica_lasso.json
       hash: md5
@@ -128,7 +128,7 @@ stages:
     outs:
     - path: models/knn.joblib
       hash: md5
-      md5: 6d9c87bc1154124c61c6576688f79c7a
+      md5: 24d0975c471db9d00d65e8530734f068
       size: 1861832
     - path: reports/figures/04_knn
       hash: md5
@@ -156,7 +156,7 @@ stages:
       size: 11829912
     - path: data/processed/scaler_kmeans.joblib
       hash: md5
-      md5: 7ba0a79d7a1115dd524cfe3382d11c2e
+      md5: a2b4ac136ad2726d18b683ece8bb756d
       size: 1055
     - path: src/kmeans.py
       hash: md5
@@ -172,7 +172,7 @@ stages:
       size: 761049
     - path: models/kmeans.joblib
       hash: md5
-      md5: c79f84bdcf0228b3985f22355a7f1ee3
+      md5: 3fa634976e8700dc502da46b6da7af2f
       size: 1017920
     - path: reports/metrics/kmeans.json
       hash: md5
