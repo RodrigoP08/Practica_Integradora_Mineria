@@ -1,4 +1,3 @@
-
 pandas
 numpy
 scikit-learn
@@ -6,3 +5,4 @@ joblib
 pyyaml
 matplotlib
 dvc
+streamlit>=1.32,<2
